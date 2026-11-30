@@ -1,0 +1,455 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap');
+
+:root {
+  --cream: #f8f3eb;
+  --beige: #e9dcc9;
+  --gold: #b08d57;
+  --dark: #594632;
+  --white: #fffdf9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+button, a {
+  font-family: inherit;
+}
+
+.wedding-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #fffdf9, transparent 65%),
+    var(--cream);
+}
+
+.opening-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+}
+
+
+.envelope-container {
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-left: calc(50% - 50vw);
+  box-sizing: border-box;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 45px;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background-image: url("/images/fond_fleur.jpeg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.envelope-subtitle {
+  color: #a77d4d;
+  letter-spacing: 5px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.envelope-wrapper {
+  width: 290px;
+  height: 195px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.envelope {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  filter: drop-shadow(0 18px 18px #8b755329);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #d7bd96;
+  border: 1px solid #c2a477;
+  border-radius: 3px;
+}
+
+.envelope-letter {
+  position: absolute;
+  width: 85%;
+  height: 90%;
+  left: 7.5%;
+  top: -5px;
+  background: #fffdf9;
+  border: 1px solid #d8c4a2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #a77d4d;
+  font-family: 'Cormorant Garamond', serif;
+  z-index: 1;
+}
+
+.envelope-letter span {
+  font-family: 'Great Vibes', cursive;
+  font-size: 27px;
+}
+
+.envelope-letter small {
+  letter-spacing: 3px;
+  margin-top: 8px;
+  font-size: 9px;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    135deg,
+    #ead8b9,
+    #d8c09a
+  );
+  clip-path: polygon(
+    0 35%, 50% 72%, 100% 35%,
+    100% 100%, 0 100%
+  );
+  border-bottom: 1px solid #b99b6e;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(
+    145deg,
+    #cbb18a,
+    #e7d2ae
+  );
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top;
+  transition: transform 0.8s ease;
+}
+
+.envelope-wrapper:hover .envelope-flap {
+  transform: rotateX(20deg);
+}
+
+.envelope-seal {
+  position: absolute;
+  z-index: 5;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #e5c99c,
+    #a77d4d
+  );
+  border: 2px solid #f5e7cf;
+  box-shadow: 0 3px 10px #6d4b253b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+}
+
+.envelope-seal svg {
+  margin-top: 2px;
+}
+
+.envelope-instruction {
+  color: #a77d4d;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+/* Décorations florales */
+.floral-decoration {
+  position: absolute;
+  z-index: -1;
+  font-size: 110px;
+  line-height: 1;
+  color: #d5b58b;
+  opacity: 0.45;
+  pointer-events: none;
+  text-shadow: 2px 3px 8px #c69b7250;
+}
+
+.floral-top-left {
+  top: 15px;
+  left: -20px;
+  transform: rotate(-25deg);
+  color: #d8a6a0;
+}
+
+.floral-top-right {
+  top: 40px;
+  right: -15px;
+  transform: rotate(25deg);
+  color: #c7a46d;
+}
+
+.floral-bottom-left {
+  bottom: 20px;
+  left: -15px;
+  transform: rotate(25deg);
+  color: #c7a46d;
+}
+
+.floral-bottom-right {
+  bottom: 15px;
+  right: -20px;
+  transform: rotate(-25deg);
+  color: #d8a6a0;
+}
+
+/* Petites fleurs décoratives */
+.envelope-container::before,
+.envelope-container::after {
+  content: "✿  ·  ❀  ·  ✿";
+  position: absolute;
+  color: #c8a36e;
+  opacity: 0.35;
+  font-size: 22px;
+  letter-spacing: 12px;
+  pointer-events: none;
+}
+
+
+@media (max-width: 480px) {
+  .envelope-wrapper {
+    width: 270px;
+    height: 180px;
+  }
+}
+
+
+.invitation {
+  min-height: 100vh;
+  padding: 65px 20px;
+  position: relative;
+  text-align: center;
+}
+
+.invitation-content {
+  max-width: 700px;
+  margin: auto;
+  padding: 65px 30px;
+  border: 1px solid #d8c29e;
+  outline: 1px solid #d8c29e;
+  outline-offset: 8px;
+  background: rgba(255, 253, 249, 0.75);
+}
+
+.subtitle,
+.section-title {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  line-height: 2;
+}
+
+.invitation h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 6vw, 48px);
+  font-weight: 400;
+  margin: 25px 0;
+}
+
+.heart-icon {
+  color: var(--gold);
+  width: 25px;
+  margin: 15px;
+}
+
+.couple-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(65px, 12vw, 95px);
+  color: var(--gold);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.couple-names .and {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-style: italic;
+}
+
+.invitation-message {
+  max-width: 440px;
+  margin: 30px auto;
+  font-size: 13px;
+  line-height: 2.2;
+  color: #77644d;
+}
+
+.date-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 45px 0;
+}
+
+.date-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: clamp(19px, 4vw, 28px);
+  white-space: nowrap;
+}
+
+.date-line {
+  width: 35px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 25px 0 60px;
+  flex-wrap: wrap;
+}
+
+.countdown-item {
+  min-width: 75px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.countdown-item span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  color: var(--gold);
+}
+
+.countdown-item small {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.event-section {
+  margin: 50px 0;
+  line-height: 2;
+}
+
+.event-section h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: var(--gold);
+}
+
+.event-section svg {
+  color: var(--gold);
+  width: 18px;
+  vertical-align: middle;
+}
+
+.event-section p {
+  font-size: 13px;
+}
+
+.map-button {
+  display: inline-block;
+  padding: 15px 28px;
+  margin: 15px;
+  border: 1px solid var(--gold);
+  color: var(--dark);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: 0.3s;
+}
+
+.map-button:hover {
+  background: var(--gold);
+  color: white;
+}
+
+footer {
+  margin-top: 70px;
+  font-family: 'Cormorant Garamond', serif;
+  line-height: 2;
+}
+
+footer h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: var(--gold);
+}
+
+footer svg {
+  color: var(--gold);
+}
+
+.music-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: var(--white);
+  cursor: pointer;
+  z-index: 10;
+}
+
+@media (max-width: 480px) {
+  .invitation {
+    padding: 30px 15px;
+  }
+
+  .invitation-content {
+    padding: 50px 18px;
+  }
+
+  .envelope {
+    width: 260px;
+    height: 170px;
+  }
+
+  .countdown {
+    gap: 8px;
+  }
+
+  .countdown-item {
+    min-width: 65px;
+  }
+}
