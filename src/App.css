@@ -431,6 +431,34 @@ footer svg {
   z-index: 10;
 }
 
+/* PHOTO DU COUPLE */
+.couple-photo {
+  display: block;
+  width: min(82%, 350px);
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  border: 5px solid #fffdf9;
+  outline: 1px solid #b08d57;
+  border-radius: 180px 180px 15px 15px;
+  box-shadow: 0 10px 30px #8b755329;
+  margin: 25px auto;
+}
+
+/* ADAPTATION SMARTPHONE */
+@media screen and (max-width: 600px) {
+  .couple-photo {
+    width: 78%;
+    max-width: 290px;
+    aspect-ratio: 4 / 5;
+    height: auto;
+    border-radius: 150px 150px 12px 12px;
+    margin: 20px auto;
+  }
+}
+
+
 @media (max-width: 480px) {
   .invitation {
     padding: 30px 15px;

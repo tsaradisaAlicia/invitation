@@ -91,7 +91,7 @@ function App() {
               </div>
 
               <img
-                src="/images/couple.jpg"
+                src="/images/couple.png"
                 alt="Dina et Manda"
                 className="couple-photo"
               />
@@ -118,8 +118,8 @@ function App() {
                 <h2>La cérémonie</h2>
                 <MapPin />
                 <p>15h: Commune Anosy Avaratra</p>
-                <p>16h30: Chapelle Anosy Avaratra</p>
-                <p>Soavinimerina</p>
+                <p>16h30: Chapelle Don Orion Antsofinondry</p>
+                <p> (EKAR Soavinimerina)</p>
               </div>
 
               <div className="event-section">
