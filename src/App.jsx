@@ -119,7 +119,7 @@ function App() {
                 <MapPin />
                 <p>15h: Commune Anosy Avaratra</p>
                 <p>16h30: Chapelle Don Orion Antsofinondry</p>
-                <p> (EKAR Soavinimerina)</p>
+                <p> ou EKAR Soavinimerina</p>
               </div>
 
               <div className="event-section">
